@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>O'quv Markazi — 2/4 Kurs tanlash</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page page-step2">
+
+    <nav class="topbar px-4">
+        <a class="brand" href="index.html"><i class="bi bi-chevron-left"></i> Orqaga</a>
+        <div class="steps">2 / 4</div>
+    </nav>
+
+    <div class="container-lg py-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Qaysi kursni o‘rganmoqchisiz?</h2>
+            <p class="text-muted">Kartani bosing va keyinga o‘ting.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Course cards -->
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="Ingliz tili">
+                    <div class="course-icon"><i class="bi bi-translate"></i></div>
+                    <h5>Ingliz tili</h5>
+                    <p class="small text-muted">Grammatika, so‘z boyligi, amaliy nutq va yozuvni o‘rganish.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="Rus tili">
+                    <div class="course-icon"><i class="bi bi-globe2"></i></div>
+                    <h5>Rus tili</h5>
+                    <p class="small text-muted">So‘zlashuv, o‘qish, eshitish va yozma nutqni rivojlantirish.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="Koreys tili">
+                    <div class="course-icon"><i class="bi bi-chat-left-text"></i></div>
+                    <h5>Koreys tili</h5>
+                    <p class="small text-muted">Hangul alifbosi, oddiy iboralar, kundalik nutqni o‘rganish.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="Xitoy tili">
+                    <div class="course-icon"><i class="bi bi-journal"></i></div>
+                    <h5>Xitoy tili</h5>
+                    <p class="small text-muted">Pin-yin, asosiy so‘zlar va kundalik iboralarni o‘rganish.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="Biznes">
+                    <div class="course-icon"><i class="bi bi-briefcase-fill"></i></div>
+                    <h5>Biznes</h5>
+                    <p class="small text-muted">Asosiy biznes tushunchalari, reja tuzish, marketing va moliya.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="Milliy sertifikatlar">
+                    <div class="course-icon"><i class="bi bi-award-fill"></i></div>
+                    <h5>Milliy sertifikatlar</h5>
+                    <p class="small text-muted">IELTS, TOEFL, Oliy ta’lim sertifikatlari va boshqa milliy testlar.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="course-card p-4" data-course="IT va zamonaviy kasblar">
+                    <div class="course-icon"><i class="bi bi-laptop"></i></div>
+                    <h5>IT va zamonaviy kasblar</h5>
+                    <p class="small text-muted">Frontend, backend, grafik dizayn, raqamli marketing va boshqalar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex mt-5">
+            <a href="index.html" class="btn btn-outline-light me-auto">◀ Orqaga</a>
+            <a id="to-step3" class="btn btn-gradient ms-auto">Davom etish ▶</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // click on card -> select course
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // highlight
+                document.querySelectorAll('.course-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                localStorage.setItem('selected_course', card.dataset.course);
+            });
+        });
+
+        // Next
+        document.getElementById('to-step3').addEventListener('click', () => {
+            const c = localStorage.getItem('selected_course');
+            if (!c) {
+                alert('Iltimos, kurs tanlang.');
+                return;
+            }
+            window.location.href = 'step3.html';
+        });
+    </script>
+</body>
+
+</html>

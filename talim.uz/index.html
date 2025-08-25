@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>O'quv Markazi — Ro'yxatdan o'tish</title>
+
+    <!-- Bootstrap + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom style -->
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-card input,
+        .glass-card textarea,
+        .glass-card select {
+            border-radius: 10px;
+            border: none;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .glass-card input::placeholder,
+        .glass-card textarea::placeholder {
+            color: #e0e0e0;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, #ff4d4d, #ffcc4d);
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .phone-select {
+            min-width: 120px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+
+        .phone-select option {
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glass-card">
+        <h1 class="display-5 mb-3">Ro'yxatdan o'tish</h1>
+        <p class="text-light mb-4">Iltimos, barcha ma'lumotlaringizni kiriting.</p>
+
+        <!-- Ism -->
+        <div class="mb-3">
+            <label class="form-label">Ism</label>
+            <input id="inp-name" class="form-control form-control-lg" placeholder="Ismingiz">
+        </div>
+
+        <!-- Yosh + Telefon -->
+        <div class="mb-3 row">
+            <div class="col-6">
+                <label class="form-label">Yosh</label>
+                <input id="inp-age" type="number" class="form-control" placeholder="Masalan: 18">
+            </div>
+            <div class="col-6">
+                <label class="form-label">Telefon</label>
+                <div class="d-flex gap-1">
+                    <select id="countryCode" class="form-select phone-select">
+                        <option value="+998">🇺🇿 Uzbekistan +998</option>
+                        <option value="+7">🇷🇺 Russia +7</option>
+                        <option value="+1">🇺🇸 USA +1</option>
+                        <option value="+44">🇬🇧 UK +44</option>
+                        <option value="+91">🇮🇳 India +91</option>
+                        <option value="+49">🇩🇪 Germany +49</option>
+                        <option value="+33">🇫🇷 France +33</option>
+                        <option value="+39">🇮🇹 Italy +39</option>
+                        <option value="+81">🇯🇵 Japan +81</option>
+                        <option value="+82">🇰🇷 Korea +82</option>
+                        <option value="+86">🇨🇳 China +86</option>
+                        <option value="+61">🇦🇺 Australia +61</option>
+                        <option value="+55">🇧🇷 Brazil +55</option>
+                        <option value="+34">🇪🇸 Spain +34</option>
+                        <option value="+20">🇪🇬 Egypt +20</option>
+                    </select>
+                    <input id="inp-phone" type="tel" class="form-control" placeholder="Raqamiz">
+                </div>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input id="inp-email" type="email" class="form-control" placeholder="example@gmail.com">
+        </div>
+
+        <!-- Maqsad -->
+        <div class="mb-3">
+            <label class="form-label">Maqsad (qisqacha)</label>
+            <textarea id="inp-goal" class="form-control" rows="2" placeholder="Nimani o‘rganmoqchisiz?"></textarea>
+        </div>
+
+        <!-- Tugma -->
+        <div class="d-flex gap-2 mt-3">
+            <a href="step2.html" id="btn-step1-next" class="btn btn-gradient btn-lg ms-auto">
+                Davom etish <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const countryCodeSelect = document.getElementById("countryCode");
+            const phoneInput = document.getElementById("inp-phone");
+            const emailInput = document.getElementById("inp-email");
+            const nameInput = document.getElementById("inp-name");
+            const ageInput = document.getElementById("inp-age");
+            const goalInput = document.getElementById("inp-goal");
+            const nextBtn = document.getElementById("btn-step1-next");
+
+            // Telefon kodini avtomatik qo‘yish
+            countryCodeSelect.addEventListener("change", function () {
+                if (!phoneInput.value.startsWith(this.value)) {
+                    phoneInput.value = this.value + " ";
+                }
+            });
+
+            // Tugmani bosganda tekshiruv
+            nextBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                const name = nameInput.value.trim();
+                const age = ageInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const email = emailInput.value.trim();
+                const goal = goalInput.value.trim();
+
+                if (!name || !age || !phone || !email || !goal) {
+                    alert("Iltimos, barcha maydonlarni to‘ldiring!");
+                    return;
+                }
+
+                if (!email.endsWith("@gmail.com")) {
+                    alert("Faqat @gmail.com manzili qabul qilinadi!");
+                    return;
+                }
+
+                // Ma'lumotlarni saqlash
+                localStorage.setItem('user_name', name);
+                localStorage.setItem('user_age', age);
+                localStorage.setItem('user_phone', phone);
+                localStorage.setItem('user_email', email);
+                localStorage.setItem('user_goal', goal);
+
+                // Keyingi sahifaga o'tish
+                window.location.href = "step2.html";
+            });
+        });
+    </script>
+</body>
+
+</html>

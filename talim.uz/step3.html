@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>O'quv Markazi — 3/4 Daraja</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page page-step3">
+
+    <nav class="topbar px-4">
+        <a class="brand" href="step2.html"><i class="bi bi-chevron-left"></i> Orqaga</a>
+        <div class="steps">3 / 4</div>
+    </nav>
+
+    <div class="fullscreen-center container-lg px-4">
+        <div class="glass-card p-4">
+            <h2 class="mb-3">Tanlagan kurs: <span id="chosenCourse" class="fw-semibold"></span></h2>
+
+            <div class="mb-3">
+                <label class="form-label">Darajangiz</label>
+                <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="level" id="lvl1" value="Beginner" autocomplete="off"
+                        checked>
+                    <label class="btn btn-outline-light" for="lvl1">Beginner</label>
+
+                    <input type="radio" class="btn-check" name="level" id="lvl2" value="Intermediate"
+                        autocomplete="off">
+                    <label class="btn btn-outline-light" for="lvl2">Intermediate</label>
+
+                    <input type="radio" class="btn-check" name="level" id="lvl3" value="Advanced" autocomplete="off">
+                    <label class="btn btn-outline-light" for="lvl3">Advanced</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Aynan nimani o‘rganmoqchisiz?</label>
+                <input id="inp-what" class="form-control mb-2"
+                    placeholder="Masalan: Speaking va IELTS/Business vocabulary">
+                <div id="specific-lessons" class="specific-lesson">
+                    <!-- JS bilan kursga mos yo‘nalishlar chiqadi -->
+                </div>
+            </div>
+
+            <div class="d-flex mt-4">
+                <a href="step2.html" class="btn btn-outline-light">◀ Orqaga</a>
+                <button id="to-step4" class="btn btn-gradient ms-auto">Darslar ro‘yxatiga ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 1️⃣ Tanlangan kursni olish
+        const chosen = localStorage.getItem('selected_course') || '—';
+        document.getElementById('chosenCourse').innerText = chosen;
+
+        // 2️⃣ Kurs va milliy sertifikat yo‘nalishlari
+        const lessonsData = {
+            "Ingliz tili": ["Alifbo va tovushlar", "Salomlashish va kundalik iboralar", "So‘z boyligini oshirish"],
+            "Rus tili": ["Alifbo va talaffuz", "Kundalik iboralar", "Matn va eshitish"],
+            "Koreys tili": ["Hangul alifbosi", "Oddiy iboralar", "Kundalik nutq"],
+            "Xitoy tili": ["Pin-yin", "Asosiy so‘zlar", "Kundalik iboralar"],
+            "Biznes": ["Biznes asoslari", "Reja tuzish", "Marketing va moliya"],
+            "Milliy sertifikatlar": ["IELTS tayyorlov", "TOEFL tayyorlov", "Oliy ta’lim sertifikatlari"],
+            "IT va zamonaviy kasblar": ["Frontend", "Backend", "Grafik dizayn va marketing"]
+        };
+
+        // 3️⃣ Dinamik lesson-card yaratish
+        const specificDiv = document.getElementById('specific-lessons');
+        if (lessonsData[chosen]) {
+            lessonsData[chosen].forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'lesson-card';
+                div.innerText = item;
+
+                // Bosilganda inputga yozish
+                div.addEventListener('click', () => {
+                    document.getElementById('inp-what').value = item;
+                });
+
+                specificDiv.appendChild(div);
+            });
+        }
+
+        // 4️⃣ Keyingi oyna tugmasi
+        document.getElementById('to-step4').addEventListener('click', () => {
+            const level = document.querySelector('input[name="level"]:checked').value;
+            const focus = document.getElementById('inp-what').value.trim();
+
+            if (focus === "") {
+                alert("Iltimos, o‘rganmoqchi bo‘lgan yo‘nalishingizni tanlang!");
+                return;
+            }
+
+            localStorage.setItem('user_level', level);
+            localStorage.setItem('user_focus', focus);
+            window.location.href = 'step4.html';
+        });
+    </script>
+</body>
+
+</html>

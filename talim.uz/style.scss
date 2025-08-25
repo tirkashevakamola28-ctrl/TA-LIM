@@ -1,0 +1,280 @@
+// ===========================
+//   VARIABLES & GLOBAL
+// ===========================
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --accent1: linear-gradient(135deg, #6a11cb, #2575fc);
+  --accent2: linear-gradient(135deg, #ff6a00, #ff006e);
+  --btn-grad: linear-gradient(90deg, #ff6ec4, #7873f5);
+}
+
+$font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+$white: #fff;
+$black: #000;
+
+// ===========================
+//   GLOBAL STYLES
+// ===========================
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: $font-family;
+  background: linear-gradient(120deg, #0f172a, #0b1220);
+  color: $white;
+}
+
+// fullscreen helper
+.fullscreen-center {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+// topbar
+.topbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 50;
+
+  .brand {
+    color: $white;
+    text-decoration: none;
+    font-weight: 600;
+    animation: floaty 6s ease-in-out infinite;
+  }
+
+  .steps {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+  }
+}
+
+// glass card
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(6px) saturate(1.1);
+}
+
+// buttons
+.btn-gradient {
+  background: var(--btn-grad);
+  color: $white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(120, 115, 245, 0.18), inset 0 -2px 6px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    transform: translateY(-3px);
+    transition: 0.25s;
+  }
+}
+
+// ===========================
+//   COURSE CARD STYLES
+// ===========================
+.course-card {
+  border-radius: 16px;
+  color: $white;
+  background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  transition: transform 0.35s cubic-bezier(.2,.9,.2,1), box-shadow 0.35s, background 0.35s;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.06);
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+
+  .course-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: $white;
+    opacity: 0.95;
+  }
+
+  h5 {
+    margin: 0 0 6px 0;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+  }
+
+  &:hover {
+    transform: translateY(-12px) scale(1.05) rotate(-1deg);
+    box-shadow: 0 20px 50px rgba(120,115,245,0.25);
+    border-color: rgba(255,255,255,0.18);
+    background: linear-gradient(135deg, #ff6a00, #ff006e);
+  }
+
+  &.selected {
+    box-shadow: 0 22px 55px rgba(120,115,245,0.3);
+    transform: translateY(-10px) scale(1.06);
+    border-color: rgba(255,255,255,0.2);
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+  }
+}
+
+// ===========================
+//   SPECIFIC LESSONS (3rd window)
+// ===========================
+#specific-lessons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .lesson-card {
+    flex: 1 1 calc(33.333% - 8px);
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 500;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: $white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    &:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #ff6a00, #ff006e);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// input rangli
+#inp-what {
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  border: none;
+  color: $white;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+  &::placeholder {
+    color: rgba(255,255,255,0.7);
+  }
+}
+
+// ===========================
+//   4th window: Lessons & Test
+// ===========================
+#lesson-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .lesson-card {
+    border-radius: 12px;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    color: $white;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 18px 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    &:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg,#ff6a00,#ff006e);
+    }
+  }
+}
+
+.video-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  background: $black;
+}
+
+// test
+#lesson-test {
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 10px;
+
+  .form-check-label {
+    cursor: pointer;
+  }
+
+  #check-test {
+    margin-top: 6px;
+  }
+}
+
+// navigation buttons
+#prev-lesson,
+#next-lesson {
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 500;
+}
+
+// ===========================
+//   ANIMATIONS
+// ===========================
+@keyframes floaty {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+// ===========================
+//   PHONE INPUT
+// ===========================
+.phone-select {
+  min-width: 150px;
+  font-size: 1.05rem;
+  background: rgba(255,255,255,0.25);
+  color: $white;
+  border-radius: 10px;
+  padding: 0.5rem;
+
+  option {
+    color: $black;
+  }
+}
+
+#inp-phone {
+  font-size: 1.1rem;
+  padding: 0.8rem;
+  border-radius: 10px;
+}
+
+.d-flex.gap-1 {
+  align-items: stretch;
+
+  select,
+  input {
+    height: 50px;
+  }
+}
+
